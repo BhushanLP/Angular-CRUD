@@ -1,0 +1,84 @@
+<div class="container">
+    <div class="row">
+        <div class="col-3">
+            <div class="card">
+                <div *ngIf="showData">
+                    <h1>HELLOO</h1>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary" (click)="showData1()">Show</button>
+                    <button type="button" class="btn btn-secondary" (click)="hideData()">Hide</button>
+                    <button type="button" class="btn btn-warning" (click)="toggel()">Toggel</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="card">
+                            <div *ngIf="num1 == num2">
+                <h1>num 1 and 2 are same</h1>
+            </div>
+                <input type="text" class="form-control" [(ngModel)]="num1" placeholder="num1">
+                <input type="text" class="form-control" [(ngModel)]="num2" placeholder="num2">
+
+            </div>
+        </div>
+        <div class="col-3">
+            <div *ngIf="selectedValue == 'One'">
+                <h1>HELLOO</h1>
+            </div>
+            <select [(ngModel)]="selectedValue">
+                <option value="">Select City</option>
+                <option value="One">Mumbai</option>
+                <option value="Two">Pune</option>
+                <option value="Three">Hyderabad</option>
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-6">
+            <table class="table">
+    <thead>
+        <tr>
+            <th scope="col">SNO</th>
+            <th scope="col">ID</th>
+            <th scope="col">Label</th>
+            <th scope="col">Gender</th>
+            <th scope="col">URL</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of users; let i = index">
+            <th scope="row">{{i + 1}}</th>
+            <th scope="row">{{item.id}}</th>
+            <th scope="row">{{item.label}}</th>
+            <th scope="row">{{item.gender}}</th>
+            <th scope="row">{{item.url}}</th>
+        </tr>
+    </tbody>
+</table>
+          
+        
+        </div>
+        <div class="col-6">
+              <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">First</th>
+      <th scope="col">Last</th>
+      <th scope="col" >City</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of city; let i = index">
+      <th scope="row" >{{i + 1}}</th>
+      <td *ngFor="let i of Fname">{{i}}</td>
+      <td *ngFor="let i of Lname">{{i}}</td>
+      <td *ngFor="let i of city">{{i}}</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+    </div>
+</div>
+

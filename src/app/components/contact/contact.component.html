@@ -1,0 +1,108 @@
+<div class="row">
+    <div class="col-3">
+        <div *ngIf="isVisible1"  class="bg-danger p-3 text-center">
+            <h1>Angular 15</h1>
+        </div>
+    </div>
+
+     <div class="col-3">
+        <div *ngIf="isVisible2" class="bg-danger p-3 text-center">
+            <h1>Angular 16</h1>
+        </div>
+    </div>
+
+    <div class="col-3">
+        <div *ngIf="num1==num2" class="bg-danger p-3 text-center">
+            <h1>Angular 18</h1>
+        </div>
+    </div>
+
+     <div class="col-3">
+        <div *ngIf="selectCity=='Mumbai'" class="bg-danger p-3 text-center">
+            <h1>Selected</h1>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-3 text-center">
+        <button class="btn btn-danger" (click)="hide1()">Hide</button>
+        <button class="btn btn-primary mx-2" (click)="show1()">Show</button>
+
+    </div>
+
+    <div class="col-3 text-center">
+        <button class="btn btn-primary" (click)="toggle()">Toggle</button>
+    </div>
+
+      <div class="col-3 text-center">
+        <input type="text" [(ngModel)]="num1" placeholder="number1">
+        <input type="text" [(ngModel)]="num2" placeholder="number2">
+    </div>
+
+    <div class="col-3">
+        <div style="display:flex;align-items:center">
+            <input type="checkbox">
+
+            <select [(ngModel)]="selectCity">
+                <option value="">Select Value</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="pune">Pune</option>
+
+            </select>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-3">
+        <ul>
+            <li *ngFor="let i of cityArray">{{i}}</li>
+        </ul>
+    </div>
+    
+    <div class="col-3">
+        <div *ngFor="let i of cityArray">{{i}}</div>
+    </div>
+
+    <div class="col-3">
+        <select>
+         <option *ngFor="let i of cityArray">{{i}}</option>
+        </select>
+    </div>
+
+    <div class="col-3">
+        <select>
+            <option *ngFor="let e of employeeList" [value]="e.name">{{e.name}}</option>
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-5">
+        <table class="table table-bordered">
+            <thead>
+                <th>Sr.No</th>
+                <th>Name</th>
+                <th>City</th>
+                <th>Status</th>
+            </thead>
+            <tbody>
+                <tr *ngFor="let e of employeeList;let srNo=index">
+                    <td>{{srNo+1}}</td>
+                    <td>{{e.name}}</td>
+                    <td>{{e.city}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+
+
+

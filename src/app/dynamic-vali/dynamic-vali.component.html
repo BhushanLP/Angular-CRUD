@@ -1,0 +1,199 @@
+<div style="padding: 20px; font-family: Arial, sans-serif; max-width: 800px; margin: auto; border: 1px solid #ddd; border-radius: 8px;">
+    <div style="margin-bottom: 20px; text-align: center;">
+      <h3 style="margin: 0; font-size: 24px; color: #333;">Family Info</h3>
+    </div>
+    <form [formGroup]="myForm">
+      <div style="margin-bottom: 20px;">
+        <label style="font-weight: bold;">First Name</label>
+        <input
+          type="text"
+          formControlName="first_name"
+          style="display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"
+        />
+       <span *ngFor="let validation of validation_message.first_name">
+          <span
+            style="color: red; font-size: 12px;"
+            *ngIf="
+              myForm.get('first_name')?.hasError(validation.type) &&
+              (myForm.get('first_name')?.dirty || myForm.get('first_name')?.touched)
+            "
+          >
+            {{ validation.message }}
+          </span>
+        </span>
+      </div>
+  
+      <div style="margin-bottom: 20px;">
+        <label style="font-weight: bold;">Last Name</label>
+        <input
+          type="text"
+          formControlName="last_name"
+          style="display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"
+        />
+        <span *ngFor="let validation of validation_message.last_name">
+          <span
+            style="color: red; font-size: 12px;"
+            *ngIf="
+              myForm.get('last_name')?.hasError(validation.type) &&
+              (myForm.get('last_name')?.dirty || myForm.get('last_name')?.touched)
+            "
+          >
+            {{ validation.message }}
+          </span>
+        </span>
+      </div>
+  
+      <div style="margin-bottom: 20px;">
+        <label style="font-weight: bold;">Email</label>
+        <input
+          type="text"
+          formControlName="email"
+          style="display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"
+        />
+        <span *ngFor="let validation of validation_message.email">
+          <span
+            style="color: red; font-size: 12px;"
+            *ngIf="
+              myForm.get('email')?.hasError(validation.type) &&
+              (myForm.get('email')?.dirty || myForm.get('email')?.touched)
+            "
+          >
+            {{ validation.message }}
+          </span>
+        </span>
+      </div>
+  
+      <div style="margin-bottom: 20px;">
+        <label style="font-weight: bold;">Phone No</label>
+        <input
+          type="text"
+          formControlName="phone_no"
+          maxlength="10"
+          style="display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"
+        />
+        <span *ngFor="let validation of validation_message.phone_no">
+          <span
+            style="color: red; font-size: 12px;"
+            *ngIf="
+              myForm.get('phone_no')?.hasError(validation.type) &&
+              (myForm.get('phone_no')?.dirty || myForm.get('phone_no')?.touched)
+            "
+          >
+            {{ validation.message }}
+          </span>
+        </span>
+      </div>
+  
+      <hr />
+      <div style="margin: 20px 0;">
+        <h3 style="font-size: 20px; color: #333;">Education Details</h3>
+        <div id="education">
+          <table formArrayName="educationdata" style="width: 100%; border-collapse: collapse;">
+            <tr>
+              <th style="text-align: left; padding: 10px;">Add More Data:</th>
+              <th style="text-align: left; padding: 10px;">
+                <button
+                  type="button"
+                  (click)="addeducationdata()"
+                  style="background-color: #007bff; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;"
+                >
+                  Add More 
+                </button>
+              </th>
+            </tr>
+            <tr
+              *ngFor="let f of educationdata().controls; let i = index"
+              [formGroupName]="i"
+              style="border-top: 1px solid #ccc;"
+            >
+              <td style="padding: 10px;">
+                <label>School/College Name:</label>
+                <input
+                  type="text"
+                  formControlName="schoolName"
+                  style="display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"
+                />
+    <span *ngFor="let validation of validation_edumessag.schoolName">
+      <span style="color: red; font-size: 12px;"
+        *ngIf="f.get('schoolName')?.hasError(validation.type) && (f.get('schoolName')?.dirty || f.get('schoolName')?.touched)">
+        {{ validation.message }}
+      </span>
+    </span>
+              </td>
+              <td style="padding: 10px;">
+                <label>Degree:</label>
+                <select
+                  formControlName="degree"
+                  style="display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"
+                >
+                  <option value="">Select Degree</option>
+                  <option value="SCHOOL">School Degree</option>
+                  <option value="BACHELOR">Bachelor Degree</option>
+                  <option value="MASTER">Master Degree</option>
+                  <option value="PHD">PhD Degree</option>
+                </select>
+                    <span *ngFor="let validation of validation_edumessag.degree">
+      <span style="color: red; font-size: 12px;"
+        *ngIf="f.get('degree')?.hasError(validation.type) && (f.get('degree')?.dirty || f.get('degree')?.touched)">
+        {{ validation.message }}
+      </span>
+    </span>
+              </td>
+              <td style="padding: 10px;">
+                <label>Field Of Study:</label>
+                <input
+                  type="text"
+                  formControlName="fieldofstudy"
+                  style="display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"
+                />
+              </td>
+              <td style="padding: 10px;">
+                <label>Start Date:</label>
+                <input
+                  type="date"
+                  formControlName="startDt"
+                  style="display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"
+                />
+              </td>
+              <td style="padding: 10px;">
+                <label>End Date:</label>
+                <input
+                  type="date"
+                  formControlName="endDt"
+                  style="display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"
+                />
+              </td>
+              <td style="padding: 10px;">
+                <label>Grade:</label>
+                <input
+                  type="text"
+                  formControlName="grade"
+                  style="display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;"
+                />
+              </td>
+              <td style="padding: 10px; text-align: center;">
+                <button
+                 (click)="removeeducationdata(i)"
+                  style="background-color: #dc3545; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer;"
+                >
+                  Remove  
+                </button>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  
+      <hr />
+      <div style="text-align: center; margin-top: 20px;">
+        <button
+          [disabled]="!myForm.valid"
+         (click)="onSubmit()"
+          style="background-color: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 16px;"
+        >
+          Save  
+        </button>
+      </div>
+    </form>
+  </div>
+  

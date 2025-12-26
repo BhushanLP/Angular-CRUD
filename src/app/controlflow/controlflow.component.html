@@ -1,0 +1,79 @@
+<div class="container">
+    <div class="row">
+        @if(isVisible){
+            <div class="col-4">
+                <h1>Angular 15</h1>
+            </div>
+        }
+        @if(selectedCity == 'mumbai'){
+            <div class="col-4">
+                <h1>Welcome to Mumbai</h1>
+            </div>
+        }@else if(selectedCity == 'pune'){
+            <div class="col-4">
+                <h1>Welcome to Pune</h1>
+            </div>
+        }@else if(selectedCity=='baroda'){
+            <div class="col-4">
+                <h1>Welcome to Baroda</h1>
+            </div>
+        }@else{
+            <div class="col-4">
+                <h1>select city</h1>
+            </div>
+        }
+        @switch(day ){
+        @case ('1'){
+        <div class="col-4">
+            <h1>Its Monday</h1>
+        </div>
+        }
+        @case ('2'){
+        <div class="col-4">
+            <h1>Its Tuesday</h1>
+        </div>
+        }
+        @case ('3'){
+        <div class="col-4">
+            <h1>Its Wednesday</h1>
+        </div>
+        }
+        @case ('4'){
+        <div class="col-4">
+            <h1>Its Thursday</h1>
+        </div>
+        }
+        @case ('5'){
+        <div class="col-4">
+            <h1>Its Friday</h1>
+        </div>
+        }
+        @case ('6'){
+        <div class="col-4">
+            <h1>Its Saturday</h1>
+        </div>
+        }@default (){
+        <div class="col-4">
+            <h1>Sunday is Holiday</h1>
+        </div>
+        }
+        
+        }
+    </div>
+    <div class="row">
+        <div class="col-6">
+            <button type="button" class="btn btn-primary" (click)="showData()">Show</button>
+            <button type="button" class="btn btn-secondary" (click)="hideData()">Hide</button>
+            <button type="button" class="btn btn-warning" (click)="toggel()">Toggel</button>
+        </div>
+        <div class="col-6">
+            <select [(ngModel)]="selectedCity" >
+                <option value="Select City">Select City</option>
+                <option value="mumbai">mumbai</option>
+                <option value="pune">pune</option>
+                <option value="baroda">baroda</option>
+            </select>
+            <input type="text" [(ngModel)]="day" >
+        </div>
+    </div>
+</div>

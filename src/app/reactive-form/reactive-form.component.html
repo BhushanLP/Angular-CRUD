@@ -1,0 +1,101 @@
+
+<div class="container">
+    <div class="card">
+<form class="row g-3" [formGroup]="employeeForm" >
+
+  <div class="col-md-4">
+    <label class="form-label" >First Name</label>
+    <input type="text" class="form-control" formControlName="firstName" >
+ <div class="text-danger" *ngIf="employeeForm.get('firstName')?.touched && employeeForm.get('firstName')?.invalid ">
+    <span *ngIf="employeeForm.get('firstName')?.errors?.['required']">First name is required</span>
+    <span *ngIf="employeeForm.get('firstName')?.errors?.['minlength']">Min 5 characters</span>
+ </div>
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Last Name</label>
+    <input type="text" class="form-control" formControlName="lastName">
+     <div class="text-danger" *ngIf="employeeForm.get('lastName')?.touched && employeeForm.get('lastName')?.invalid ">
+    <span *ngIf="employeeForm.get('lastName')?.errors?.['required']">Last name is required</span>
+    <span *ngIf="employeeForm.get('lastName')?.errors?.['minlength']">Min 5 characters</span>
+ </div>
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Email</label>
+    <input type="text" class="form-control" formControlName="email">
+          <div class="text-danger" *ngIf="employeeForm.get('email')?.touched && employeeForm.get('email')?.invalid ">
+    <span *ngIf="employeeForm.get('email')?.errors?.['required']">email is required</span>
+ </div>
+
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Password</label>
+    <input type="password" class="form-control" formControlName="password">
+    <div class="text-danger" *ngIf="employeeForm.get('password')?.touched && employeeForm.get('password')?.invalid ">
+    <span *ngIf="employeeForm.get('password')?.errors?.['required']">password is required</span>
+ </div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Confirm Password</label>
+    <input type="password" class="form-control" formControlName="confirmPassword">
+    <div class="text-danger"
+         *ngIf="employeeForm.get('confirmPassword')?.touched && employeeForm.get('confirmPassword')?.invalid">
+      <span *ngIf="employeeForm.get('confirmPassword')?.errors?.['required']">Confirm Password is required</span>
+    </div>
+
+    <div class="text-danger"
+         *ngIf="employeeForm.get('confirmPassword')?.touched && passwordsNotMatch">
+      Password and Confirm Password must match
+    </div>
+
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit" (click)="onSubmit()">Submit</button>
+  </div>
+
+</form>
+    </div>
+</div>
+
+
+<div class="mt-4" *ngIf="employees.length > 0">
+      <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Sr No.</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let e of employees; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ e.firstName }}</td>
+        <td>{{ e.lastName }}</td>
+        <td>{{ e.email }}</td>
+         <td>
+          <button type="button" class="btn btn-sm btn-warning me-2" (click)="onEdit(i)">
+            Edit
+          </button>
+
+          <button type="button" class="btn btn-sm btn-danger" (click)="onDelete(i)">
+            Delete
+          </button>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
+
+
+
